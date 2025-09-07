@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charity: Water</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #7aa7b4;
+      color: #000;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px;
+      gap: 20px;
+    }
+
+    .content {
+      flex: 1;
+      max-width: 50%;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      font-weight: bold;
+    }
+
+    .donation-box {
+      background: #fff;
+      border-radius: 8px;
+      padding: 20px;
+      max-width: 350px;
+    }
+
+    .donation-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .donation-option {
+      padding: 12px;
+      text-align: center;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+    }
+
+    .donation-option:hover {
+      border-color: #fdd835;
+    }
+
+    .donation-option.active {
+      background: #fdd835;
+      border-color: #fbc02d;
+      font-weight: bold;
+    }
+
+    .donation-input {
+      grid-column: span 2;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .donation-button {
+      display: block;
+      width: 100%;
+      background: #fdd835;
+      border: none;
+      border-radius: 6px;
+      padding: 12px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .impact-text {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #333;
+    }
+
+    .image-section {
+      flex: 1;
+      text-align: center;
+    }
+
+    .image-section img {
+      max-width: 100%;
+      border-radius: 8px;
+    }
+
+    footer {
+      text-align: left;
+      padding: 20px 40px;
+      font-size: 1rem;
+      background: #7aa7b4;
+      color: #000;
+    }
+
+    footer img {
+      height: 24px;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .content {
+        max-width: 100%;
+      }
+
+      .donation-box {
+        margin: 0 auto;
+      }
+
+      footer {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="content">
+      <h1>One Small Choice.</h1>
+      <h2>One Big Change.</h2>
+      <p>Your donation makes waves.</p>
+
+      <div class="donation-box">
+        <div class="donation-options">
+          <div class="donation-option">$10 / mo</div>
+          <div class="donation-option">$20 / mo</div>
+          <div class="donation-option active">$40 / mo</div>
+          <div class="donation-option">$100 / mo</div>
+          <input type="number" class="donation-input" placeholder="Other amount (USD / mo)">
+        </div>
+
+        <button class="donation-button">Join Today</button>
+
+        <p class="impact-text">Your $40 monthly donation can give 12 people clean water every year. 100% funds water projects.</p>
+      </div>
+    </div>
+
+    <div class="image-section">
+      <img src="https://via.placeholder.com/400x500.png?text=Water+and+Coins+Image" alt="Donation impact image">
+    </div>
+  </div>
+
+  <footer>
+    <img src="https://via.placeholder.com/24.png?text=Logo" alt="Charity Water logo">
+    charity: water
+  </footer>
+
+  <script>
+    const options = document.querySelectorAll('.donation-option');
+    const input = document.querySelector('.donation-input');
+    const impactText = document.querySelector('.impact-text');
+
+    function updateImpact(amount) {
+      let peopleHelped = Math.floor(amount / 3.3); // Rough estimate: ~$3.30 per person/year
+      if (peopleHelped < 1) peopleHelped = 1;
+      impactText.textContent = `Your $${amount} monthly donation can give ${peopleHelped} people clean water every year. 100% funds water projects.`;
+    }
+
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        options.forEach(o => o.classList.remove('active'));
+        input.value = '';
+        option.classList.add('active');
+
+        const amount = parseInt(option.textContent.replace(/[^0-9]/g, ''));
+        updateImpact(amount);
+      });
+    });
+
+    input.addEventListener('input', () => {
+      options.forEach(o => o.classList.remove('active'));
+      const amount = parseInt(input.value);
+      if (!isNaN(amount) && amount > 0) {
+        updateImpact(amount);
+      } else {
+        impactText.textContent = "Enter an amount to see your impact.";
+      }
+    });
+  </script>
+</body>
+</html>
